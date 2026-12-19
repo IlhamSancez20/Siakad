@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-scale: 1;
+  --font-ui: "Inter", system-ui, -apple-system, sans-serif;
+  --letter-space: 0em;
+  --bg-canvas: #F8F7F4;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F0EFEA;
+  --text-primary: #171A1C;
+  --text-muted: #5C656E;
+  --border-line: #E3E1DA;
+  --accent: #0F6A52;
+  --accent-soft: #E6F4EF;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #111316;
+  --bg-surface: #181B20;
+  --bg-subtle: #22262D;
+  --text-primary: #F2F4F6;
+  --text-muted: #9BA3AE;
+  --border-line: #2C313A;
+  --accent: #34D399;
+  --accent-soft: rgba(52, 211, 153, 0.14);
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
+  letter-spacing: var(--letter-space);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-ui);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.card-shell {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: 14px;
+  transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.2s ease;
+}
+
+.btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 42px;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: transform 0.15s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+.btn-base:active { transform: scale(0.98); }
+.btn-base:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-primary {
+  background-color: var(--accent);
+  color: #FFFFFF;
+}
+[data-theme="dark"] .btn-primary { color: #0B1914; font-weight: 600; }
+
+.btn-outline {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-line);
+}
+.btn-outline:hover:not(:disabled) { background-color: var(--bg-subtle); }
+
+.btn-danger {
+  background-color: rgba(220, 38, 38, 0.1);
+  color: #DC2626;
+  border: 1px solid rgba(220, 38, 38, 0.25);
+}
+[data-theme="dark"] .btn-danger { color: #F87171; border-color: rgba(248, 113, 113, 0.3); }
+
+.input-base {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.55rem 0.85rem;
+  border-radius: 10px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.input-base:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.badge-aman {
+  background-color: rgba(15, 106, 82, 0.12);
+  color: #0F6A52;
+  border: 1px solid rgba(15, 106, 82, 0.25);
+}
+[data-theme="dark"] .badge-aman {
+  background-color: rgba(52, 211, 153, 0.14);
+  color: #34D399;
+}
+.badge-remedial {
+  background-color: rgba(220, 38, 38, 0.1);
+  color: #B91C1C;
+  border: 1px solid rgba(220, 38, 38, 0.28);
+}
+[data-theme="dark"] .badge-remedial {
+  background-color: rgba(248, 113, 113, 0.14);
+  color: #FCA5A5;
+}
+
+[data-display="whiteboard"] .btn-base,
+[data-display="whiteboard"] .input-base {
+  min-height: 56px;
+  font-size: 1.05rem;
+  padding-inline: 1.25rem;
+}
+[data-display="whiteboard"] #top-navbar {
+  position: fixed;
+  bottom: 0;
+  top: auto;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--border-line);
+  border-bottom: none;
+  z-index: 40;
+}
+[data-display="whiteboard"] main {
+  padding-bottom: 6.5rem;
+}
+
+@media (min-width: 1600px) and (pointer: coarse) {
+  .btn-base, .input-base { min-height: 54px; }
+}
+
+[data-display="tv"] {
+  font-size: calc(21px * var(--font-scale));
+}
+[data-display="tv"] *:focus-visible {
+  outline: 4px solid var(--accent) !important;
+  outline-offset: 4px;
+}
+[data-display="tv"] .tv-hide {
+  display: none !important;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-enter {
+  animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,1 @@
+* text=auto eol=lfecho *.yml text eol=lfecho *.js text eol=lfecho *.css text eol=lfecho *.json text eol=lfecho *.svg text eol=lf

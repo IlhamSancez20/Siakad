@@ -1,0 +1,16 @@
+node_modules/
+Portal Penilaian Akademik/node_modules/
+Portal Penilaian Akademik/dist/
+Portal Penilaian Akademik/.vite/
+
+.env
+.env.local
+.env.*.local
+Portal Penilaian Akademik/.env
+Portal Penilaian Akademik/.env.local
+
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
