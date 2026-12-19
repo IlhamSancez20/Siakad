@@ -108,7 +108,7 @@ Proyek **SIAKAD — Portal Penilaian Akademik** dikembangkan dan dibagikan secar
 
 <div align="center">
 
-![QR Code Bank BRI - Ilham Muhammad Furqon](./assets/QR Bank.png)
+![QR Code Bank BRI - Ilham Muhammad Furqon](assets/QR%Bank.png)
 
 *Scan QR Code di atas untuk dukungan melalui Rekening Bank BRI (`427401025594536` — a.n. Ilham Muhammad Furqon)*
 
